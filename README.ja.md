@@ -6,10 +6,10 @@ Mac上でFinal Cut ProのタイムラインをAdobe Premiere Proへ移すアプ�
 
 ## サンプルを無料で診断する
 
-Apple SiliconのMacで[公式のConform 1.0.8](https://conform.zunoworks.ai/Conform-1.0.8-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
+Apple SiliconのMacで[公式のConform 1.0.9](https://conform.zunoworks.ai/Conform-1.0.9-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
 
 - **通常のインストール**　「アプリケーション」に `Conform.app` を置き、`app="/Applications/Conform.app"` を実行します。
-- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.8` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.8/Conform.app"` を実行します。
+- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.9` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.9/Conform.app"` を実行します。
 
 このリポジトリのフォルダで、選んだアプリのCLIを使います。ヘルプに `diagnose`、`convert`、`--json` があることを確認してサンプルを診断してください。
 

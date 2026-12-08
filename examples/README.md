@@ -11,7 +11,7 @@
 
 ## Run the example
 
-Run these examples from the examples directory with the direct-download edition of Conform 1.0.8. Diagnosis is free. Run the export command only when you intend to use an export and the output path is new.
+Run these examples from the examples directory with the direct-download edition of Conform 1.0.9. Diagnosis is free. Run the export command only when you intend to use an export and the output path is new.
 
 ```sh
 cli="/Applications/Conform.app/Contents/MacOS/conform"

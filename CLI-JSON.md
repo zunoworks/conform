@@ -1,6 +1,6 @@
 # CLI JSON v1
 
-The Conform 1.0.8 direct-download edition provides these commands:
+The Conform 1.0.9 direct-download edition provides these commands:
 
 ```text
 conform diagnose INPUT [--project NAME] --json
