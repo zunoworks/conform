@@ -17,13 +17,13 @@ The synthetic timeline contains four titles. Build 32 completes the diagnosis wi
 
 ## Convert a timeline
 
-Open the FCPXML in Conform or use the CLI to write to a new output path. The first export is free under the app's licence terms. A completed export lists the Premiere XML and editing notes in `output_files`. Import the XML in Premiere and compare the flagged sections with the Final Cut reference. Character spacing can differ between editors.
+Open the FCPXML in Conform or use the CLI to write to a new output path. The first export is free under the app's license terms. A completed export lists the Premiere XML and editing notes in `output_files`. Import the XML in Premiere and compare the flagged sections with the Final Cut reference. Character spacing can differ between editors.
 
 - [Synthetic example and expected timeline ranges](examples/README.md)
 - [CLI commands, exit status and JSON fields](CLI-JSON.md)
 - [Machine-readable JSON schema](cli-json-v1.schema.json)
 - [Workflow for AI agents](SKILL.md)
 
-## Licence
+## License
 
-The [MIT licence](LICENSE) covers the documentation, agent skill, JSON schema and synthetic sample in this repository. The Conform application and bundled CLI are separately licensed commercial software.
+The [MIT License](LICENSE) covers the documentation, agent skill, JSON schema and synthetic sample in this repository. The Conform application and bundled CLI are separately licensed commercial software.
