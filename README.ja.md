@@ -6,10 +6,10 @@ Mac上でFinal Cut ProのタイムラインをAdobe Premiere Proへ移すアプ�
 
 ## サンプルを無料で診断する
 
-Apple SiliconのMacで[公式のConform 1.0.7](https://conform.zunoworks.ai/Conform-1.0.7-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
+Apple SiliconのMacで[公式のConform 1.0.8](https://conform.zunoworks.ai/Conform-1.0.8-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
 
 - **通常のインストール**　「アプリケーション」に `Conform.app` を置き、`app="/Applications/Conform.app"` を実行します。
-- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.7` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.7/Conform.app"` を実行します。
+- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.8` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.8/Conform.app"` を実行します。
 
 このリポジトリのフォルダで、選んだアプリのCLIを使います。ヘルプに `diagnose`、`convert`、`--json` があることを確認してサンプルを診断してください。
 
@@ -32,7 +32,7 @@ diagnosis_exit=$?
 
 標準出力が単一のJSONオブジェクトとして読めない場合や、表の条件が一つでも合わない場合は停止し、終了コードと、取得できれば `error.code` を報告します。どちらの完了状態でも、指摘内容を確認し、書き出しの許可があれば変換に進めます。
 
-サンプルは4つのタイトルを含む合成タイムラインです。ビルド32で診断すると、終了コードは `0`、状態は `review_required` になります。未対応の指摘が6件、その他の確認事項が15件です。ひとつのタイトルに複数の指摘が付く場合があります。診断だけで元のタイムラインが変更されることはありません。
+サンプルは4つのタイトルを含む合成タイムラインです。ビルド33で診断すると、終了コードは `0`、状態は `review_required` になります。未対応の指摘が5件、その他の確認事項が17件です。ひとつのタイトルに複数の指摘が付く場合があります。診断だけで元のタイムラインが変更されることはありません。
 
 ## Premiereへ移す
 

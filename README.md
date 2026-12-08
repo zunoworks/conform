@@ -6,10 +6,10 @@ Move a Final Cut Pro timeline to Adobe Premiere Pro on Mac. Conform creates an i
 
 ## Try a free diagnosis
 
-On an Apple Silicon Mac, download and unzip the [official Conform 1.0.7 app](https://conform.zunoworks.ai/Conform-1.0.7-macOS.zip). Choose the path that matches your installation:
+On an Apple Silicon Mac, download and unzip the [official Conform 1.0.8 app](https://conform.zunoworks.ai/Conform-1.0.8-macOS.zip). Choose the path that matches your installation:
 
 - **Standard installation:** Put `Conform.app` in Applications and set `app="/Applications/Conform.app"`.
-- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.7`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.7/Conform.app"`.
+- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.8`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.8/Conform.app"`.
 
 From the repository folder, use the same CLI for diagnosis and export. Check that its help lists `diagnose`, `convert` and `--json` before running the sample.
 
@@ -32,7 +32,7 @@ Read stdout as one JSON object. A completed diagnosis has all of these values:
 
 If stdout is missing or invalid, or any check fails, stop and report the exit code and `error.code` when available. With either completed status, review the findings and proceed when the export is authorized.
 
-The synthetic timeline contains four titles. Build 32 completes the diagnosis with exit code `0` and status `review_required`. It reports six unsupported findings and 15 other findings to review. Several findings can refer to the same title. Diagnosis leaves the timeline untouched.
+The synthetic timeline contains four titles. Build 33 completes the diagnosis with exit code `0` and status `review_required`. It reports five unsupported findings and 17 other findings to review. Several findings can refer to the same title. Diagnosis leaves the timeline untouched.
 
 ## Convert a timeline
 
