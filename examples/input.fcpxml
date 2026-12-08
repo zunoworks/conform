@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.14">
+  <resources>
+    <format id="r1" frameDuration="1/25s" width="1920" height="1080" fieldOrder="progressive" colorSpace="1-1-1 (Rec. 709)"/>
+    <effect id="r2" name="Custom 3D" uid=".../Titles.localized/3D.localized/Custom 3D.localized/Custom 3D.moti"/>
+    <effect id="r3" name="Synthetic unavailable title" uid="example.invalid/Titles/SyntheticTitle.moti"/>
+  </resources>
+  <library><event name="Synthetic QA"><project name="Conform title migration fixture">
+    <sequence format="r1" duration="30s" tcStart="3600s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+      <spine>
+        <gap name="Baseline" offset="0s" start="0s" duration="6s">
+          <title name="Baseline" ref="r2" lane="1" offset="0s" start="0s" duration="6s">
+            <text><text-style ref="t1">Baseline</text-style></text>
+            <text-style-def id="t1"><text-style font="Helvetica" fontSize="52" fontColor="1 1 1 1"/></text-style-def>
+          </title>
+        </gap>
+        <gap name="Mixed formatting" offset="6s" start="0s" duration="8s">
+          <title name="Mixed formatting" ref="r2" lane="1" offset="0s" start="0s" duration="8s">
+            <text><text-style ref="t2">First line: </text-style><text-style ref="t3">coral</text-style><text-style ref="t2">&#10;Second line</text-style></text>
+            <text-style-def id="t2"><text-style font="Helvetica" fontSize="52" fontColor="1 1 1 1"/></text-style-def>
+            <text-style-def id="t3"><text-style font="Helvetica" fontSize="78" fontColor="1 0.25 0.15 1"/></text-style-def>
+          </title>
+        </gap>
+        <gap name="Unavailable template" offset="14s" start="0s" duration="8s">
+          <title name="Unavailable template" ref="r3" lane="1" offset="0s" start="0s" duration="8s">
+            <text><text-style ref="t4">Unmapped renderer</text-style></text>
+            <text-style-def id="t4"><text-style font="Helvetica" fontSize="52" fontColor="1 1 1 1"/></text-style-def>
+          </title>
+        </gap>
+        <gap name="Tight leading" offset="22s" start="0s" duration="8s">
+          <title name="Tight leading" ref="r2" lane="1" offset="0s" start="0s" duration="8s">
+            <text><text-style ref="t5">Leading check&#10;Second line</text-style></text>
+            <text-style-def id="t5"><text-style font="Helvetica" fontSize="62" fontColor="1 1 1 1" lineSpacing="-12"/></text-style-def>
+          </title>
+        </gap>
+      </spine>
+    </sequence>
+  </project></event></library>
+</fcpxml>

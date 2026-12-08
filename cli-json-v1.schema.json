@@ -1,0 +1,597 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conform CLI JSON v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "command",
+    "status",
+    "input",
+    "summary",
+    "converted_clips",
+    "unsupported_elements",
+    "manual_review_required",
+    "output_files",
+    "error"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "command": {
+      "enum": [
+        "diagnose",
+        "convert",
+        null
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "review_required",
+        "input_error",
+        "license_restricted",
+        "error"
+      ]
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "path",
+        "fcpxml_version",
+        "project",
+        "sequence_fps",
+        "timecode_format",
+        "timecode_origin_frames"
+      ],
+      "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fcpxml_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sequence_fps": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timecode_format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timecode_origin_frames": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "source_clip_count",
+        "written_entry_count",
+        "unsupported_count",
+        "review_count",
+        "total_finding_count",
+        "observed",
+        "premiere_render_verified"
+      ],
+      "properties": {
+        "source_clip_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "written_entry_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unsupported_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed": {
+          "enum": [
+            "none",
+            "plan_only",
+            "written_xml"
+          ]
+        },
+        "premiere_render_verified": {
+          "const": false
+        },
+        "total_finding_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "converted_clips": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/written_item"
+      }
+    },
+    "unsupported_elements": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/finding"
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "unsupported"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "manual_review_required": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/finding"
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approximate",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "path"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "location": {
+      "type": "object",
+      "required": [
+        "start_frame",
+        "end_frame_exclusive",
+        "start_timecode",
+        "end_timecode_exclusive"
+      ],
+      "properties": {
+        "start_frame": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "end_frame_exclusive": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "start_timecode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end_timecode_exclusive": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "code",
+        "element_type",
+        "element_ref",
+        "name",
+        "status",
+        "reason",
+        "location"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "element_type": {
+          "type": "string"
+        },
+        "element_ref": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "approximate",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    },
+    "written_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "element_type",
+        "track_type",
+        "track_index",
+        "location"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "element_type": {
+          "enum": [
+            "clipitem",
+            "generatoritem"
+          ]
+        },
+        "track_type": {
+          "enum": [
+            "video",
+            "audio"
+          ]
+        },
+        "track_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "diagnose"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "converted_clips": {
+            "maxItems": 0
+          },
+          "output_files": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "review_required"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "error": {
+            "type": "null"
+          },
+          "command": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "error": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "diagnose"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "review_required"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "observed": {
+                "const": "plan_only"
+              },
+              "written_entry_count": {
+                "const": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "command": {
+            "const": "convert"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "review_required"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "observed": {
+                "const": "written_xml"
+              },
+              "written_entry_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "output_files": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "kind": {
+                      "const": "xmeml"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "kind": {
+                      "const": "ai_editing_request"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "error",
+              "input_error",
+              "license_restricted"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "written_entry_count": {
+                "const": null
+              },
+              "observed": {
+                "enum": [
+                  "none",
+                  "plan_only"
+                ]
+              }
+            }
+          },
+          "output_files": {
+            "maxItems": 0
+          },
+          "converted_clips": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "license_restricted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "command": {
+            "const": "convert"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "summary": {
+            "properties": {
+              "unsupported_count": {
+                "const": 0
+              },
+              "review_count": {
+                "const": 0
+              },
+              "total_finding_count": {
+                "const": 0
+              }
+            }
+          },
+          "unsupported_elements": {
+            "maxItems": 0
+          },
+          "manual_review_required": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "review_required"
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "properties": {
+              "summary": {
+                "properties": {
+                  "total_finding_count": {
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "unsupported_elements": {
+                    "minItems": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "manual_review_required": {
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
