@@ -2,14 +2,14 @@
 
 Mac上でFinal Cut ProのタイムラインをAdobe Premiere Proへ移すアプリです。Premiere用のXMLと、読み込み後に確認する場所をタイムコードで示した修正指示書を作成します。対応するタイトルはPremiere上で文字を編集できます。
 
-[Mac版をダウンロード](https://conform.zunoworks.ai/) · [更新内容](https://conform.zunoworks.ai/updates/) · [English](README.md)
+[Mac版Conform 1.0.11をダウンロード](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip) · [更新内容](https://conform.zunoworks.ai/updates/#v1-0-11) · [English](README.md)
 
 ## サンプルを無料で診断する
 
-Apple SiliconのMacで[公式のConform 1.0.10](https://conform.zunoworks.ai/Conform-1.0.10-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
+Apple SiliconのMacで[公式のConform 1.0.11](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
 
 - **通常のインストール**　「アプリケーション」に `Conform.app` を置き、`app="/Applications/Conform.app"` を実行します。
-- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.10` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.10/Conform.app"` を実行します。
+- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.11` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.11/Conform.app"` を実行します。
 
 このリポジトリのフォルダで、選んだアプリのCLIを使います。ヘルプに `diagnose`、`convert`、`--json` があることを確認してサンプルを診断してください。
 

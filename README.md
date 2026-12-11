@@ -2,14 +2,14 @@
 
 Move a Final Cut Pro timeline to Adobe Premiere Pro on Mac. Conform creates an interchange XML and editing notes with timecodes for the places to check after import. Supported titles stay editable in Premiere.
 
-[Download Conform for Mac](https://conform.zunoworks.ai/) · [Release notes](https://conform.zunoworks.ai/en/updates/) · [日本語](README.ja.md)
+[Download Conform 1.0.11 for Mac](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip) · [Release notes](https://conform.zunoworks.ai/en/updates/#v1-0-11) · [日本語](README.ja.md)
 
 ## Try a free diagnosis
 
-On an Apple Silicon Mac, download and unzip the [official Conform 1.0.10 app](https://conform.zunoworks.ai/Conform-1.0.10-macOS.zip). Choose the path that matches your installation:
+On an Apple Silicon Mac, download and unzip the [official Conform 1.0.11 app](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip). Choose the path that matches your installation:
 
 - **Standard installation:** Put `Conform.app` in Applications and set `app="/Applications/Conform.app"`.
-- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.10`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.10/Conform.app"`.
+- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.11`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.11/Conform.app"`.
 
 From the repository folder, use the same CLI for diagnosis and export. Check that its help lists `diagnose`, `convert` and `--json` before running the sample.
 
