@@ -4,6 +4,8 @@ Move a Final Cut Pro timeline to Adobe Premiere Pro on Mac. Conform creates an i
 
 [Download Conform 1.0.11 for Mac](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip) · [Release notes](https://conform.zunoworks.ai/en/updates/#v1-0-11) · [日本語](README.ja.md)
 
+For the Mac app, you can also [buy Conform on the Mac App Store](https://apps.apple.com/app/id6805284102). Store version 1.0.6 transfers Final Cut Pro timelines to Premiere Pro. The CLI and free trial below are included with the direct download. [Read the transfer guide](https://conform.zunoworks.ai/en/final-cut-pro-to-premiere-pro/)
+
 ## Try a free diagnosis
 
 On an Apple Silicon Mac, download and unzip the [official Conform 1.0.11 app](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip). Choose the path that matches your installation:

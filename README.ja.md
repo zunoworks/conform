@@ -4,6 +4,8 @@ Mac上でFinal Cut ProのタイムラインをAdobe Premiere Proへ移すアプ�
 
 [Mac版Conform 1.0.11をダウンロード](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip) · [更新内容](https://conform.zunoworks.ai/updates/#v1-0-11) · [English](README.md)
 
+GUIで利用する場合は、[Mac App Store版](https://apps.apple.com/jp/app/conform-timeline-transfer/id6805284102)も選べます。Store版1.0.6はFinal Cut ProからPremiere Proへの変換に対応します。以下のCLIと無料試用は直販版用です。[日本語の移行手順](https://conform.zunoworks.ai/final-cut-pro-to-premiere-pro/)
+
 ## サンプルを無料で診断する
 
 Apple SiliconのMacで[公式のConform 1.0.11](https://conform.zunoworks.ai/Conform-1.0.11-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
