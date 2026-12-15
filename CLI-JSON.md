@@ -1,6 +1,6 @@
 # CLI JSON v1
 
-The Conform 1.0.14 direct-download edition provides the following FCPXML diagnosis and conversion commands:
+The Conform 1.0.15 direct-download edition provides the following FCPXML diagnosis and conversion commands:
 
 ```text
 conform diagnose INPUT [--project NAME] --json

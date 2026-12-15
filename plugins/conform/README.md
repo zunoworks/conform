@@ -5,7 +5,7 @@ Move an editable timeline between Final Cut Pro and Premiere Pro, find a title b
 ## Before you start
 
 - Use Claude Code on your Mac or a local Cowork session with access to the app, project folder and Node.js 20 or newer. The local tools do not run in standard Claude chat. The host must be able to start `node` from its PATH.
-- Install the [direct edition of Conform](https://conform.zunoworks.ai/en/) in Applications as Conform.app. Version 1.0.14 is recommended. The Mac App Store edition lacks the required command-line tool.
+- Install the [direct edition of Conform](https://conform.zunoworks.ai/en/) in Applications as Conform.app. Use version 1.0.14 or later. The Mac App Store edition lacks the required command-line tool.
 - Create a dedicated folder named Conform inside Movies in your home folder. Work on copies. Place the timeline directly in this folder. Referenced media must be local, inside the folder, and linked correctly. Use filenames without directory paths in requests.
 - For a local checkout with Claude Code, run `claude --plugin-dir ./plugins/conform` from the repository root and start a new conversation. Remove that option to stop loading the plugin. In Cowork, disable the installed plugin to disconnect it.
 
@@ -22,7 +22,7 @@ Save [input.fcpxml](https://github.com/zunoworks/conform/blob/main/examples/inpu
 
 ## Reading the results
 
-A finding is a review item. Several findings may refer to one clip. A completed export can still require review. For the reverse direction, use a Premiere interchange XML. Title edits require supported editable titles in FCPXML or a closed Premiere project (.prproj). Verification checks the saved file. Open it in the destination editor to judge appearance and playback. Optional comparison of two supplied MOV exports checks a specified region, frame range and stereo PCM audio.
+A finding is a review item. Several findings may refer to one clip. A completed export can still require review. For the reverse direction, use a Premiere interchange XML. Title edits require supported editable titles in FCPXML or a closed Premiere project (.prproj). For repeated titles, use the sequence timecode or the occurrence. If sequence timing is unavailable, a local offset alone cannot identify the right occurrence. Verification checks the saved file. Open it in the destination editor to judge appearance and playback. Optional comparison of two supplied MOV exports checks a specified region, frame range and stereo PCM audio.
 
 If tools are missing, check the session type and Node.js availability. If a file is rejected, check the direct app, folder and media links. If a write stops, inspect the destination before trying again. Use a fresh name for every new output. Disable the plugin before removing the app.
 

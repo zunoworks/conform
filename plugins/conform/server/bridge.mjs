@@ -1,4 +1,4 @@
-import {checkMedia,confined} from './media.mjs';
+import {checkMedia,confined,sameFile,localName} from './media.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {lstatSync, readFileSync, realpathSync, readdirSync} from 'node:fs';
@@ -24,7 +24,7 @@ function tool(name,title,description,properties,optional=[],writes=false) {
 export const tools = [
   tool('diagnose','Check a timeline','Free local planning. Inspect a .fcpxml or Premiere interchange .xml. Returns a revision for convert. Findings are not failed clips.',input),
   tool('convert','Convert a timeline to a new file','Export a new file using the revision from diagnose. .xml to .fcpxml or .fcpxml to .xml. Never retry a write automatically.',{...input,revision:token,output:file,...write},[],true),
-  tool('locate','Find matching titles','Find the exact original text in a .fcpxml or closed .prproj. Select one target by timing. Only matching locations are returned. FCP offsets use parent time.',{...input,expected:text}),
+  tool('locate','Find matching titles','Find the exact original text in a .fcpxml or closed .prproj. Select one target by timing. Only matching locations are returned. FCP offsets use parent time. Use sequence_timecode or start_frame for sequence timing. If unavailable, ask for the occurrence.',{...input,expected:text}),
   tool('replace_title','Save a title change in a new copy','Change exactly one located title in a new sibling copy, keeping the extension. Use original input, target and exact text. Never overwrite or auto-retry.',{...selection,output:file,...write},[],true),
   tool('verify','Verify a saved title change','Replay one title edit against a saved copy. Repeat the same original input, target and texts. Optional independent render comparison needs both MOV files and window. No editor is launched.',{...selection,copy:file,...movies},Object.keys(movies))
 ];
@@ -63,7 +63,7 @@ export function pathFor(dir,name,extensions,fresh=false) {
     const stem=basename(name,extname(name)).normalize().toLowerCase();
     requireThat(!readdirSync(dir).some(n=>['.report.txt','.plan.json','.ai-editing-request.md','.srt'].some(
       suffix=>n.normalize().toLowerCase()===stem+suffix)), 'sidecar_exists');
-  } else requireThat(stat?.isFile() && stat.nlink===1 && dirname(realpathSync(path))===dir, 'missing_or_unsafe_file');
+  } else requireThat(stat?.isFile() && stat.nlink===1 && sameFile(dirname(realpathSync(path)),dir), 'missing_or_unsafe_file');
   return path;
 }
 function digest(path) {
@@ -103,11 +103,11 @@ function inventory(exe,path,expected) {
     j.source_sha256===digest(path),'inventory_changed');
   const matches=[];
   for(const [i,s] of j.sequences.entries()) for(const t of s.titles) {
-    if(t.text!==expected) continue;
+    if(typeof t.text!=='string' || t.text.normalize()!==expected.normalize()) continue;
     const ids=[j.project_id,s.sequence_id,t.title_id];
     const target=hash(JSON.stringify(ids)).slice(0,24);
-    matches.push({ids,location:{target,inventory_sequence_index:i,ordinal:t.ordinal,offset:t.offset,duration:t.duration,
-      lane:t.lane,start_frame:t.start_frame,end_frame_exclusive:t.end_frame_exclusive,constraint:t.constraint}});
+    matches.push({ids,original:t.text,location:{target,inventory_sequence_index:i,ordinal:t.ordinal,offset:t.offset,duration:t.duration,
+      lane:t.lane,enabled:t.enabled,sequence_timecode:t.sequence_timecode,start_frame:t.start_frame,end_frame_exclusive:t.end_frame_exclusive,constraint:t.constraint}});
   }
   return matches;
 }
@@ -134,22 +134,53 @@ function transfer(dir,exe,path,a,writing) {
     const files=Object.fromEntries(all.map(f=>[f.kind,f.path]));
     result.artifacts=all.map(f=>{
       requireThat(confined(dir,f.path),'unsafe_or_missing_artifact');
-      return {kind:f.kind,file:f.path.slice(dir.length+1)};
+      return {kind:f.kind,file:localName(dir,f.path)};
     });
     const out=pathFor(dir,a.output,[reverse?'.fcpxml':'.xml']);
-    requireThat(files[reverse?'fcpxml':'xmeml']===out && lstatSync(out).size>0,'missing_export');
+    requireThat(sameFile(files[reverse?'fcpxml':'xmeml'],out) && lstatSync(out).size>0,'missing_export');
     result.output=a.output;
     result.sha256=digest(out);
     for(const kind of ['report','ai_editing_request','plan']){
       if(!files[kind]) continue;
       const name=basename(files[kind]);
-      requireThat(files[kind]===pathFor(dir,name,['.txt','.md','.json']) && lstatSync(files[kind]).size>0,'missing_sidecar');
+      requireThat(sameFile(files[kind],pathFor(dir,name,['.txt','.md','.json'])) && lstatSync(files[kind]).size>0,'missing_sidecar');
       result[kind]=name;
     }
     requireThat(reverse || result.ai_editing_request,'missing_instructions');
   }
   return result;
 }
+// Engine errors can contain local paths. Only forward known, actionable explanations.
+const movieAdvice=new Map([
+  ['Choose two distinct local MOV exports.', 'supply_distinct_exports'],
+  ['Local FFmpeg and FFprobe are required for render comparisons.', 'missing_local_ffmpeg_or_ffprobe'],
+  ['Render formats, clocks, or durations differ.', 'match_export_formats_clocks_and_durations'],
+  ['Use an even, bounded rectangle and a valid end-exclusive frame range.', 'check_rectangle_and_frame_range'],
+  ['Use x,y,width,height,start_frame,end_frame_exclusive.', 'check_rectangle_and_frame_range'],
+  ['Supply one video stream and one stereo PCM stream per MOV.', 'supply_one_video_and_one_stereo_pcm_stream'],
+  ['Use matching SDR exports without rotation or alpha, and stereo integer PCM.', 'check_sdr_video_and_stereo_pcm'],
+  ['HDR render comparisons are unsupported.', 'hdr_comparison_unsupported'],
+  ['An export changed during comparison.', 'export_changed_during_comparison'],
+  ['Could not decode the entire local MOV export.', 'check_mov_decoding']
+]);
+export function renderSummary(r) {
+  if (!r) return null;
+  const common={supplied_movies_only:true, glyph_content_verified:false, project_binding_verified:false};
+  const complete=!Object.hasOwn(r,'reason') && Number.isSafeInteger(r.changed_frames) && r.changed_frames>=0 &&
+    Number.isSafeInteger(r.outside_frames) && r.outside_frames>=0 && r.outside_frames<=r.changed_frames &&
+    typeof r.stereo_pcm_matches==='boolean' && Number.isSafeInteger(r.samples_per_channel) && r.samples_per_channel>0;
+  if(!complete) return {...common,comparison_completed:false,checks_passed:false,
+    issues:[movieAdvice.get(r.reason)??'comparison_unavailable']};
+  const issues=[];
+  if(!r.changed_frames) issues.push('no_video_change');
+  if(r.outside_frames) issues.push('change_outside_window');
+  if(!r.stereo_pcm_matches) issues.push('stereo_pcm_mismatch');
+  if(!issues.length && r.checks_passed!==true) issues.push('comparison_not_confirmed');
+  return {...common,comparison_completed:true,checks_passed:!issues.length,issues,
+    changed_frames:r.changed_frames,outside_frames:r.outside_frames,
+    stereo_pcm_matches:r.stereo_pcm_matches,samples_per_channel:r.samples_per_channel};
+}
+
 export function invoke(name,a) {
   validate(name,a);
   const dir=workspace();
@@ -163,10 +194,10 @@ export function invoke(name,a) {
     return {matches:found.map(m=>m.location)};
   }
   const hits=found.filter(m=>m.location.target===a.target);
-  requireThat(hits.length===1 && a.expected!==a.replacement,'target_or_text_changed_locate_again');
+  requireThat(hits.length===1 && a.expected.normalize()!==a.replacement.normalize(),'target_or_text_changed_locate_again');
   const [project,sequence,title]=hits[0].ids;
   const flags=['--title-edit','--project-id',project,'--sequence-id',sequence,'--title-id',title,
-    '--expect-text',a.expected,'--new-text',a.replacement];
+    '--expect-text',hits[0].original,'--new-text',a.replacement];
   const writeCopy=name==='replace_title';
   const other=pathFor(dir,writeCopy?a.output:a.copy,[extname(path).toLowerCase()],writeCopy);
   flags.push(writeCopy?'-o':'--reopened',other);
@@ -177,11 +208,10 @@ export function invoke(name,a) {
   const j=run(exe,writeCopy?'convert':'diagnose',path,flags);
   requireThat(j.schema==='conform-premiere-title-edit/v1' && j.observed===(writeCopy?'verified_copy':'saved_file_comparison') &&
     j.file_sha256===digest(other) && (!writeCopy || j.document_matches_intent===true),'incomplete_readback');
-  const r=j.render_comparison;
-  return {status:j.status,observed:j.observed,copy:basename(other),sha256:j.file_sha256,
+  const requested=Object.hasOwn(a,'before_mov');
+  const render=renderSummary(j.render_comparison ?? (requested ? {} : null));
+  const status=render && !render.checks_passed && j.status==='ok' ? 'review_required' : j.status;
+  return {status,observed:j.observed,copy:basename(other),sha256:j.file_sha256,
     exact_document:j.document_matches_intent,target_text:j.target_text_matches,listed_titles:j.listed_titles_match,
-    listed_data:j.listed_title_data_match,editor_verified:false,
-    render:r?{supplied_movies_only:true,checks_passed:r.checks_passed,changed_frames:r.changed_frames,
-      outside_frames:r.outside_frames,stereo_pcm_matches:r.stereo_pcm_matches,samples_per_channel:r.samples_per_channel,
-      glyph_content_verified:false,project_binding_verified:false}:null};
+    listed_data:j.listed_title_data_match,editor_verified:false,render};
 }

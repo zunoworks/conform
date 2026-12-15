@@ -1,7 +1,7 @@
 import {createInterface} from 'node:readline';
 import {invoke,tools,Stop} from './bridge.mjs';
 process.umask(0o077);
-const pluginVersion='0.1.2';
+const pluginVersion='0.1.3';
 const advice=new Map([
   ['license_required','Keep your existing files. Activate a direct license in Conform before requesting another export.'],
   ['select_existing_project_folder_or_create_Movies_Conform','Create the Conform folder inside Movies or select an existing project folder.'],

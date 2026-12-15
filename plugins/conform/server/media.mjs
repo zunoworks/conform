@@ -1,18 +1,37 @@
 import {spawnSync} from 'node:child_process';
 import {readFileSync,lstatSync,realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {isAbsolute,relative,resolve,sep} from 'node:path';
+import {isAbsolute,resolve,sep} from 'node:path';
+
+// APFS can resolve two canonically equivalent path spellings to the same
+// inode. Never rely on normalization alone on case-sensitive or remote disks.
+export function sameFile(a,b){
+  if(typeof a!=='string'||typeof b!=='string'||a.normalize()!==b.normalize())return false;
+  if(a===b)return true;
+  try{
+    const x=lstatSync(a,{bigint:true}),y=lstatSync(b,{bigint:true});
+    return !x.isSymbolicLink()&&!y.isSymbolicLink()&&x.dev===y.dev&&x.ino===y.ino;
+  }catch{return false;}
+}
+
+export function localName(dir,path){
+  const parts=path.split(sep);
+  const count=dir.split(sep).length;
+  const root=parts.slice(0,count).join(sep);
+  if(!sameFile(root,dir))return null;
+  return parts.slice(count).join(sep);
+}
 
 export function confined(dir,path) {
-  const rel=relative(dir,path);
-  if (!rel || rel.split(sep).some(part=>part.startsWith('.')||/[:\x00-\x1f]/.test(part))) return false;
+  const rel=localName(dir,path);
+  if (!rel || rel.split(sep).some(part=>!part||part.startsWith('.')||/[:\x00-\x1f]/.test(part))) return false;
   let p=dir;
   for (const part of rel.split(sep)){
     p=resolve(p,part);
     if (lstatSync(p).isSymbolicLink()) return false;
   }
   const st=lstatSync(path);
-  return st.isFile() && st.nlink===1 && !relative(dir,realpathSync(path)).startsWith('..');
+  return st.isFile() && st.nlink===1 && sameFile(p,realpathSync(path));
 }
 
 export function checkMedia(dir,path) {
