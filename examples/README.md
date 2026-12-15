@@ -11,7 +11,7 @@
 
 ## Run the example
 
-Run these examples from the examples directory with the direct-download edition of Conform 1.0.12. Diagnosis is free. Run the export command only when you intend to use an export and the output path is new.
+Run these examples from the examples directory with the direct-download edition of Conform 1.0.14. Diagnosis is free. A successful export uses one of the three trial exports shared by the app, CLI and AI plugins on the same Mac. Use a new output path.
 
 ```sh
 cli="/Applications/Conform.app/Contents/MacOS/conform"
@@ -24,4 +24,4 @@ To export:
 "$cli" convert ./input.fcpxml -o ./output.xml --json > convert.json
 ```
 
-The reference result is `review_required` with exit code 0. The five unsupported findings and 17 other findings cover four timeline entries. After importing the exported XML into Premiere, compare those four ranges with the table above.
+The reference result is `review_required` with exit code 0. On 1.0.14 (build 60), diagnosis reports five unsupported findings and 16 other findings to review across four titles. After importing the exported XML into Premiere, compare those four ranges with the table above.

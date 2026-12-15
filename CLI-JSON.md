@@ -1,13 +1,13 @@
 # CLI JSON v1
 
-The Conform 1.0.12 direct-download edition provides the following FCPXML diagnosis and conversion commands:
+The Conform 1.0.14 direct-download edition provides the following FCPXML diagnosis and conversion commands:
 
 ```text
 conform diagnose INPUT [--project NAME] --json
 conform convert INPUT -o OUTPUT [--project NAME] --json
 ```
 
-Use the executable inside the installed application. See the [example](examples/README.md) for the full path.
+Use the executable inside the installed application. Diagnosis and verification are free. Three successful exports are free across the direct app, CLI and AI plugins combined on the same Mac, including any earlier trial exports. Saving a new edited copy uses one export. Stop on `license_required` and do not retry automatically. See the [example](examples/README.md) for the full path.
 
 For these two commands, `--json` writes one JSON document to stdout. Logs, if any, go to stderr. This contract applies to a CLI invocation that reaches the application; an OS launch failure or interrupted pipe may produce no response.
 
