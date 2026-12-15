@@ -2,7 +2,9 @@
 
 Move an editable timeline between Final Cut Pro and Premiere Pro, find a title by its exact text, or save a corrected copy and check what changed. Conform reads local project files and writes new files. It does not generate footage, launch either editor or control an open timeline.
 
-## Before you start
+For the local extension in Claude Desktop, see [Desktop setup and examples](DESKTOP.md).
+
+## Before you start with Claude Code or Cowork
 
 - Use Claude Code on your Mac or a local Cowork session with access to the app, project folder and Node.js 20 or newer. The local tools do not run in standard Claude chat. The host must be able to start `node` from its PATH.
 - Install the [direct edition of Conform](https://conform.zunoworks.ai/en/) in Applications as Conform.app. Use version 1.0.14 or later. The Mac App Store edition lacks the required command-line tool.
