@@ -1,0 +1,16 @@
+{
+  "name": "conform",
+  "version": "0.1.2",
+  "description": "Transfer editable Final Cut Pro and Premiere Pro timelines, change one title in a copy and verify the result with Conform for Mac.",
+  "author": {
+    "name": "Zunoworks"
+  },
+  "homepage": "https://conform.zunoworks.ai/en/",
+  "license": "MIT",
+  "repository": "https://github.com/zunoworks/conform",
+  "keywords": [
+    "fcpxml",
+    "timeline",
+    "video-editing"
+  ]
+}

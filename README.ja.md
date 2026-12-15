@@ -12,7 +12,7 @@
 
 Macでコマンドを実行できるAIエージェントなら、[SKILL.md](SKILL.md)の手順と同梱CLIを使えます。この方法はプラグインの追加が不要です。
 
-別途導入するAIプラグインは、MCPを通じて同じCLIを使います。CodexやClaude Codeから、診断・変換・元の本文によるテロップの検索・修正版の別名保存・変更箇所の照合を依頼できます。プラグイン本体はMac版のZIPとこのリポジトリには含まれていません。
+[Claude用のConformプラグイン](plugins/conform/README.md)を使うと、診断・変換・元の本文によるテロップの検索・修正版の別名保存・変更箇所の照合を依頼できます。公式サイト版のCLIをMCP経由で呼び出します。Claude Codeでは、このリポジトリのフォルダで `claude --plugin-dir ./plugins/conform` を実行してください。通常のClaudeチャットではMac上のツールを実行できません。Codex用プラグインは別パッケージです。
 
 [合成サンプル](examples/input.fcpxml)をAIがアクセスできるフォルダに置き、次のように依頼してみてください。この確認では無料回数は減りません。
 
@@ -90,4 +90,4 @@ out=$(mktemp -d ./conform-export.XXXXXX) && "$cli" convert ./examples/input.fcpx
 
 ## ライセンス
 
-このリポジトリの文書、エージェント向け手順、JSONスキーマ、合成サンプルには[MITライセンス](LICENSE)が適用されます。Conformアプリと同梱CLIは別の利用条件で提供される商用ソフトウェアです。
+このリポジトリの文書、エージェント向け手順、JSONスキーマ、合成サンプルには[MITライセンス](LICENSE)が適用されます。Claudeの接続部分には[専用のMITライセンス](plugins/conform/LICENSE)が適用されます。Conformアプリと同梱CLIは別の利用条件で提供される商用ソフトウェアです。

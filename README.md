@@ -12,7 +12,7 @@ The app shows your remaining exports after saving. From the fourth export, [buy 
 
 An agent with local terminal access can follow [SKILL.md](SKILL.md) using the bundled CLI. No plugin is required for that workflow.
 
-The optional local AI plugins use the same CLI through MCP. With the local plugin for Codex or Claude Code, an agent can diagnose a timeline, convert it, locate a title by its original text, save a corrected copy and verify the change. The plugins are separate from the Mac download and are not distributed in this repository.
+Use the [Conform plugin for Claude](plugins/conform/README.md) to diagnose a timeline, convert it, find a title by its original text, save a corrected copy and verify the result. It runs locally through MCP with the direct edition. For Claude Code, follow the setup instructions in the plugin folder. Standard Claude chat cannot run these local tools. The separate Codex plugin uses the same CLI and is packaged independently.
 
 Try this with the [synthetic sample](examples/input.fcpxml) in the folder your agent can access. This check uses no exports.
 
@@ -90,4 +90,4 @@ With Conform 1.0.10, two successive edits to a Hiragino Sans W3 title (“海辺
 
 ## License
 
-The [MIT License](LICENSE) covers the documentation, agent skill, JSON schema and synthetic sample in this repository. The Conform application and bundled CLI are separately licensed commercial software.
+The [MIT License](LICENSE) covers the documentation, agent skill, JSON schema and synthetic sample in this repository. The [Claude adapter license](plugins/conform/LICENSE) covers the connector separately. The Conform application and bundled CLI are separately licensed commercial software.
