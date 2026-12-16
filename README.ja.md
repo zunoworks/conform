@@ -2,7 +2,7 @@
 
 **Final Cut ProとAdobe Premiere Proのタイムラインを双方向に変換**するMacアプリです。Final Cut ProのFCPXMLをPremiere用XMLに、Premiereから書き出した交換用XMLをFCPXMLに変換します。対応するテロップは編集可能なまま引き継ぎ、読み込み後に確認する箇所を[タイムコード付きのAI修正指示書](https://conform.zunoworks.ai/samples/ai-editing-request.html)にまとめます。
 
-[Mac版Conform 1.0.15をダウンロード](https://conform.zunoworks.ai/Conform-1.0.15-macOS.zip) · [更新内容](https://conform.zunoworks.ai/updates/#v1-0-15) · [公式サイト](https://conform.zunoworks.ai/) · [English](README.md)
+[Mac版Conform 1.0.16をダウンロード](https://conform.zunoworks.ai/Conform-1.0.16-macOS.zip) · [更新内容](https://conform.zunoworks.ai/updates/#v1-0-16) · [公式サイト](https://conform.zunoworks.ai/) · [English](README.md)
 
 変換後は、確認箇所を開くとタイムコードごとに指摘を確認できます。AI修正指示書もConformの中で開いてコピーできます。AIサービスへの自動送信はありません。
 
@@ -28,10 +28,10 @@ Macでコマンドを実行できるAIエージェントなら、[SKILL.md](SKIL
 
 ## サンプルを無料で診断する
 
-macOS 14以降を搭載したApple SiliconのMacで[公式のConform 1.0.15](https://conform.zunoworks.ai/Conform-1.0.15-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
+macOS 14以降を搭載したApple SiliconのMacで[公式のConform 1.0.16](https://conform.zunoworks.ai/Conform-1.0.16-macOS.zip)をダウンロードし、ZIPを展開します。置き場所に合わせて次のどちらかを設定してください。
 
 - **通常のインストール**　「アプリケーション」に `Conform.app` を置き、`app="/Applications/Conform.app"` を実行します。
-- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.15` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.15/Conform.app"` を実行します。
+- **旧版と併用する場合**　たとえば `$HOME/Applications/Conform-1.0.16` フォルダを作り、展開した新版の `Conform.app` をその中に置いて、`app="$HOME/Applications/Conform-1.0.16/Conform.app"` を実行します。
 
 このリポジトリのフォルダで、選んだアプリのCLIを使います。ヘルプに `diagnose`、`convert`、`--json` があることを確認してサンプルを診断してください。
 
@@ -55,7 +55,7 @@ diagnosis_exit=$?
 
 標準出力が単一のJSONオブジェクトとして読めない場合や、表の条件が一つでも合わない場合は停止し、終了コードと、取得できれば `error.code` を報告します。どちらの完了状態でも、指摘内容を確認し、書き出しの許可があれば変換に進めます。
 
-サンプルは4つのタイトルを含む合成タイムラインです。1.0.15（ビルド61）で診断すると、終了コードは `0`、状態は `review_required` になります。未対応の指摘が5件、その他の確認事項が16件です。ひとつのタイトルに複数の指摘が付く場合があります。診断だけで元のタイムラインが変更されることはありません。
+サンプルは4つのタイトルを含む合成タイムラインです。1.0.16（ビルド62）で診断すると、終了コードは `0`、状態は `review_required` になります。未対応の指摘が5件、その他の確認事項が16件です。ひとつのタイトルに複数の指摘が付く場合があります。診断だけで元のタイムラインが変更されることはありません。
 
 ## Premiereへ移す
 

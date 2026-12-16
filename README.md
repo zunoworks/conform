@@ -2,7 +2,7 @@
 
 Move timelines **both ways between Final Cut Pro and Adobe Premiere Pro** on Mac. Conform converts Final Cut Pro FCPXML to Premiere XML and Premiere interchange XML back to FCPXML. It keeps supported titles editable and flags sections to check after import in [timecoded editing notes](https://conform.zunoworks.ai/en/samples/ai-editing-request.html).
 
-[Download Conform 1.0.15 for Mac](https://conform.zunoworks.ai/Conform-1.0.15-macOS.zip) · [What’s new](https://conform.zunoworks.ai/en/updates/#v1-0-15) · [Official website](https://conform.zunoworks.ai/en/) · [日本語](README.ja.md)
+[Download Conform 1.0.16 for Mac](https://conform.zunoworks.ai/Conform-1.0.16-macOS.zip) · [What’s new](https://conform.zunoworks.ai/en/updates/#v1-0-16) · [Official website](https://conform.zunoworks.ai/en/) · [日本語](README.ja.md)
 
 After export, open the AI editing request in Conform or select a flagged location to see what to check. Multiple findings can refer to the same point on the timeline. Conform does not send the request to an AI service automatically.
 
@@ -28,10 +28,10 @@ Conversion runs on your Mac. Your AI provider may receive filenames, title text,
 
 ## Try a free diagnosis
 
-On an Apple Silicon Mac running macOS 14 or later, download and unzip the [official Conform 1.0.15 app](https://conform.zunoworks.ai/Conform-1.0.15-macOS.zip). Choose the path that matches your installation:
+On an Apple Silicon Mac running macOS 14 or later, download and unzip the [official Conform 1.0.16 app](https://conform.zunoworks.ai/Conform-1.0.16-macOS.zip). Choose the path that matches your installation:
 
 - **Standard installation:** Put `Conform.app` in Applications and set `app="/Applications/Conform.app"`.
-- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.15`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.15/Conform.app"`.
+- **Keep an older installation:** Create a separate folder such as `$HOME/Applications/Conform-1.0.16`, put the newly extracted `Conform.app` inside it, and set `app="$HOME/Applications/Conform-1.0.16/Conform.app"`.
 
 From the repository folder, use the same CLI for diagnosis and export. Check that its help lists `diagnose`, `convert` and `--json` before running the sample.
 
@@ -55,7 +55,7 @@ Read stdout as one JSON object. A completed diagnosis has all of these values:
 
 If stdout is missing or invalid, or any check fails, stop and report the exit code and `error.code` when available. With either completed status, review the findings and proceed when the export is authorized.
 
-The synthetic timeline contains four titles. Conform 1.0.15 (build 61) completes the diagnosis with exit code `0` and status `review_required`. It reports five unsupported findings and 16 other findings to review. Several findings can refer to the same title. Diagnosis leaves the timeline untouched.
+The synthetic timeline contains four titles. Conform 1.0.16 (build 62) completes the diagnosis with exit code `0` and status `review_required`. It reports five unsupported findings and 16 other findings to review. Several findings can refer to the same title. Diagnosis leaves the timeline untouched.
 
 ## Convert a timeline
 
